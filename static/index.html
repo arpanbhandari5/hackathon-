@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 AgriSathi Mobile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+        
+        .mobile-header {
+            background: linear-gradient(135deg, #2e8b57 0%, #228b22 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            margin-top: 80px;
+            padding: 20px 15px;
+        }
+        
+        .quick-action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .quick-action-card:active {
+            transform: scale(0.98);
+        }
+        
+        .quick-action-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #2e8b57;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #dee2e6;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            text-align: center;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-item.active {
+            color: #2e8b57;
+        }
+        
+        .nav-item i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .extended-menu {
+            position: fixed;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+            padding: 15px;
+            z-index: 999;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .extended-menu .nav-item {
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.8rem;
+            padding: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .extended-menu .nav-item:hover {
+            color: #2e8b57;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .camera-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        
+        .camera-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2e8b57 0%, #228b22 100%);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .camera-button:active {
+            transform: scale(0.95);
+        }
+        
+        .status-bar {
+            background: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .alert-card {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .success-card {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .danger-card {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .weather-mini {
+            background: linear-gradient(135deg, #cce7ff 0%, #99d6ff 100%);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            color: white;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2e8b57;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .language-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .offline-indicator {
+            background: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            text-align: center;
+            font-size: 0.8rem;
+            display: none;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Offline Indicator -->
+    <div id="offlineIndicator" class="offline-indicator">
+        📵 इन्टरनेट जडान छैन
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <h4 id="headerTitle">🌾 AgriSathi</h4>
+        <small id="headerSubtitle">Your Farming Companion</small>
+        <div class="language-badge" onclick="toggleLanguage()">
+            <span id="currentLang">English</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <h5>प्रक्रिया भइरहेको छ...</h5>
+            <p>कृपया पर्खनुहोस्</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Home Section -->
+        <div id="homeSection" class="section">
+            <!-- Quick Weather -->
+            <div class="weather-mini" onclick="showWeather()">
+                <div class="row">
+                    <div class="col-8">
+                        <strong id="currentTemp">25°C</strong>
+                        <br>
+                        <small id="currentCondition">आंशिक बादल</small>
+                    </div>
+                    <div class="col-4">
+                        <i class="fas fa-cloud-sun fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-action-card" onclick="showSection('camera')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <h6 id="diseaseDetectionTitle">AI Disease Detection</h6>
+                <p id="diseaseDetectionDesc">Take crop photos to identify diseases</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('myfarm')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h6 id="myFarmTitle">My Farm</h6>
+                <p id="myFarmDesc">Track crop lifecycle and field management</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('calendar')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h6 id="farmingCalendarTitle">AI-Enhanced Farming Calendar</h6>
+                <p id="farmingCalendarDesc">Current month's crop activities with AI disease risk assessment</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('weather')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <h6 id="weatherAlertsTitle">Weather & Climate</h6>
+                <p id="weatherAlertsDesc">Real-time weather and climate adaptation</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('communication')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h6 id="communicationTitle">WhatsApp & SMS</h6>
+                <p id="communicationDesc">Get alerts via WhatsApp and SMS</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('analytics')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h6 id="analyticsTitle">Farm Analytics</h6>
+                <p id="analyticsDesc">View farm performance and insights</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('multilingual')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h6 id="multilingualTitle">Languages</h6>
+                <p id="multilingualDesc">Nepali, English, Gurung, Magar support</p>
+            </div>
+
+            <div class="quick-action-card" onclick="showSection('admin')">
+                <div class="quick-action-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h6 id="adminTitle">Admin Panel</h6>
+                <p id="adminDesc">System administration and settings</p>
+            </div>
+
+            <!-- Latest Alerts -->
+            <div id="latestAlerts">
+                <h6>🔔 ताजा सूचनाहरू</h6>
+                <div class="alert-card">
+                    <strong>मौसम चेतावनी</strong>
+                    <br>
+                    <small>आजदेखि ३ दिन वर्षाको सम्भावना। सिंचाइ कम गर्नुहोस्।</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Camera Section -->
+        <div id="cameraSection" class="section hidden">
+            <h5 class="text-center mb-4">📷 बालीको फोटो खिच्नुहोस्</h5>
+            
+            <!-- Crop Selection -->
+            <div class="form-group mb-3">
+                <label for="cropSelect" class="form-label">🌾 बालीको प्रकार छान्नुहोस्:</label>
+                <select id="cropSelect" class="form-select">
+                    <option value="rice">धान (Rice)</option>
+                    <option value="wheat">गहुँ (Wheat)</option>
+                    <option value="maize">मकै (Maize)</option>
+                    <option value="potato">आलु (Potato)</option>
+                    <option value="tomato">टमाटर (Tomato)</option>
+                    <option value="millet">कोदो (Millet)</option>
+                    <option value="barley">जौ (Barley)</option>
+                    <option value="other">अन्य (Other)</option>
+                </select>
+            </div>
+
+            <!-- Symptom Input -->
+            <div class="form-group mb-3">
+                <label for="symptomInput" class="form-label">🔍 लक्षणहरू वर्णन गर्नुहोस्:</label>
+                <textarea id="symptomInput" class="form-control" rows="3" placeholder="उदाहरण: पातमा पहेंलो दाग, खैरो रंग, पात सुकेको, फूल नलागेको..."></textarea>
+                <small class="form-text text-muted">तपाईंले देखेका लक्षणहरू विस्तारमा लेख्नुहोस्</small>
+            </div>
+
+            <div class="camera-container">
+                <input type="file" id="mobileImageInput" accept="image/*" capture="camera" style="display: none;">
+                <button class="camera-button" onclick="takePicture()">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <p class="text-center">फोटो खिच्न बटन थिच्नुहोस्</p>
+            </div>
+
+            <div id="imagePreviewMobile" class="text-center hidden">
+                <img id="previewImageMobile" src="" alt="Preview" class="image-preview">
+                <button class="btn btn-success w-100 mt-3" onclick="diagnoseMobile()">
+                    रोग पहिचान गर्नुहोस्
+                </button>
+            </div>
+
+            <!-- Alternative: Diagnose without photo -->
+            <div class="text-center mt-3">
+                <button class="btn btn-outline-primary" onclick="diagnoseWithoutPhoto()">
+                    📝 फोटो बिना नै रोग पहिचान गर्नुहोस्
+                </button>
+            </div>
+
+            <div id="diagnosisResultMobile" class="hidden"></div>
+        </div>
+
+        <!-- Calendar Section -->
+        <div id="calendarSection" class="section hidden">
+            <h5 class="mb-4">📅 AI-Enhanced Crop Calendar</h5>
+            
+            <div class="alert alert-info mb-3">
+                <i class="fas fa-info-circle"></i> 
+                Showing current month's AI-enhanced crop information with disease risk assessment
+            </div>
+
+            <div id="calendarResult" class="mt-3"></div>
+        </div>
+
+        <!-- My Farm Section -->
+        <div id="myfarmSection" class="section hidden">
+            <h5 class="mb-4">🌱 My Farm Management</h5>
+            
+            <div class="alert alert-success mb-3">
+                <i class="fas fa-seedling"></i> 
+                Complete crop lifecycle tracking and field management
+            </div>
+
+            <!-- Farmer Registration -->
+            <div class="mb-4">
+                <h6>👤 Farmer Registration</h6>
+                <div class="row">
+                    <div class="col-6">
+                        <input type="text" id="farmerName" class="form-control mb-2" placeholder="नाम">
+                    </div>
+                    <div class="col-6">
+                        <input type="tel" id="farmerPhone" class="form-control mb-2" placeholder="फोन नम्बर">
+                    </div>
+                </div>
+                <input type="text" id="farmerLocation" class="form-control mb-2" placeholder="स्थान">
+                <button class="btn btn-primary w-100 mb-3" onclick="registerFarmer()">
+                    किसान दर्ता गर्नुहोस्
+                </button>
+            </div>
+
+            <!-- Crop Management -->
+            <div class="mb-4">
+                <h6>🌾 Crop Lifecycle</h6>
+                <select id="cropLifecycleSelect" class="form-select mb-2">
+                    <option value="rice">धान (Rice)</option>
+                    <option value="wheat">गहुँ (Wheat)</option>
+                    <option value="maize">मकै (Maize)</option>
+                    <option value="potato">आलु (Potato)</option>
+                </select>
+                <button class="btn btn-success w-100" onclick="getCropLifecycle()">
+                    बाली जीवनचक्र हेर्नुहोस्
+                </button>
+            </div>
+
+            <div id="cropLifecycleResult" class="mt-3"></div>
+            <div id="farmManagementResult" class="mt-3"></div>
+        </div>
+
+        <!-- Communication Section -->
+        <div id="communicationSection" class="section hidden">
+            <h5 class="mb-4">📱 Communication Services</h5>
+            
+            <div class="alert alert-info mb-3">
+                <i class="fas fa-comments"></i> 
+                WhatsApp and SMS integration for farming alerts
+            </div>
+
+            <!-- WhatsApp Service -->
+            <div class="mb-4">
+                <h6>💬 WhatsApp Service</h6>
+                <input type="text" id="whatsappNumber" class="form-control mb-2" placeholder="WhatsApp नम्बर (+977...)">
+                <textarea id="whatsappMessage" class="form-control mb-2" rows="3" placeholder="सन्देश लेख्नुहोस्..."></textarea>
+                <button class="btn btn-success w-100 mb-2" onclick="sendWhatsApp()">
+                    WhatsApp पठाउनुहोस्
+                </button>
+                <button class="btn btn-outline-primary w-100" onclick="getWhatsAppStatus()">
+                    WhatsApp स्थिति हेर्नुहोस्
+                </button>
+            </div>
+
+            <!-- SMS Service -->
+            <div class="mb-4">
+                <h6>📧 SMS Service</h6>
+                <input type="text" id="smsNumber" class="form-control mb-2" placeholder="SMS नम्बर">
+                <textarea id="smsMessage" class="form-control mb-2" rows="3" placeholder="SMS सन्देश..."></textarea>
+                <button class="btn btn-primary w-100" onclick="sendSMS()">
+                    SMS पठाउनुहोस्
+                </button>
+            </div>
+
+            <div id="communicationResult" class="mt-3"></div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analyticsSection" class="section hidden">
+            <h5 class="mb-4">📊 Farm Analytics & Dashboard</h5>
+            
+            <div class="alert alert-warning mb-3">
+                <i class="fas fa-chart-line"></i> 
+                Comprehensive farm performance analytics
+            </div>
+
+            <!-- Analytics Options -->
+            <div class="mb-4">
+                <button class="btn btn-primary w-100 mb-2" onclick="getDashboardStats()">
+                    📈 Dashboard Statistics
+                </button>
+                <button class="btn btn-success w-100 mb-2" onclick="getFarmAnalytics()">
+                    🌾 Farm Analytics
+                </button>
+                <button class="btn btn-info w-100 mb-2" onclick="getSystemHealth()">
+                    🔧 System Health
+                </button>
+                <button class="btn btn-warning w-100" onclick="exportData()">
+                    📤 Export Data
+                </button>
+            </div>
+
+            <div id="analyticsResult" class="mt-3"></div>
+        </div>
+
+        <!-- Multilingual Section -->
+        <div id="multilingualSection" class="section hidden">
+            <h5 class="mb-4">🌐 Multilingual Support</h5>
+            
+            <div class="alert alert-success mb-3">
+                <i class="fas fa-language"></i> 
+                Switch between Nepali, English, Gurung, and Magar
+            </div>
+
+            <!-- Language Selection -->
+            <div class="mb-4">
+                <h6>भाषा छान्नुहोस् / Choose Language:</h6>
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn btn-outline-primary w-100 mb-2" onclick="setLanguage('nepali')">
+                            🇳🇵 नेपाली
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-success w-100 mb-2" onclick="setLanguage('english')">
+                            🇬🇧 English
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-warning w-100 mb-2" onclick="setLanguage('gurung')">
+                            🏔️ Gurung
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-info w-100 mb-2" onclick="setLanguage('magar')">
+                            🌄 Magar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Translation Test -->
+            <div class="mb-4">
+                <h6>Translation Test:</h6>
+                <textarea id="translateText" class="form-control mb-2" rows="3" placeholder="Translate गर्न text type गर्नुहोस्..."></textarea>
+                <select id="translateLang" class="form-select mb-2">
+                    <option value="nepali">Nepali</option>
+                    <option value="english">English</option>
+                    <option value="gurung">Gurung</option>
+                    <option value="magar">Magar</option>
+                </select>
+                <button class="btn btn-primary w-100" onclick="translateContent()">
+                    अनुवाद गर्नुहोस् / Translate
+                </button>
+            </div>
+
+            <div id="multilingualResult" class="mt-3"></div>
+        </div>
+
+        <!-- Admin Section -->
+        <div id="adminSection" class="section hidden">
+            <h5 class="mb-4">⚙️ Admin Panel</h5>
+            
+            <div class="alert alert-danger mb-3">
+                <i class="fas fa-shield-alt"></i> 
+                Administrative functions and system management
+            </div>
+
+            <!-- Admin Functions -->
+            <div class="mb-4">
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn btn-warning w-100 mb-2" onclick="getSystemInfo()">
+                            🖥️ System Info
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-info w-100 mb-2" onclick="getUserStats()">
+                            👥 User Stats
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-success w-100 mb-2" onclick="getAPIStatus()">
+                            🔗 API Status
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-primary w-100 mb-2" onclick="getDBStatus()">
+                            🗄️ Database
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Admin Controls -->
+                <div class="mt-3">
+                    <button class="btn btn-outline-danger w-100 mb-2" onclick="clearCache()">
+                        🗑️ Clear Cache
+                    </button>
+                    <button class="btn btn-outline-warning w-100" onclick="resetSystem()">
+                        🔄 Reset System
+                    </button>
+                </div>
+            </div>
+
+            <div id="adminResult" class="mt-3"></div>
+        </div>
+
+        <!-- Weather Section -->
+        <div id="weatherSection" class="section hidden">
+            <h5 class="mb-4">🌤️ Enhanced Weather Information</h5>
+            
+            <!-- Current Weather Display -->
+            <div id="current-weather-display" class="mb-4"></div>
+            
+            <!-- Weather Alerts Display -->
+            <div id="weather-alerts-display" class="mb-4"></div>
+            
+            <!-- Gandaki Province Weather -->
+            <div id="gandaki-weather-display" class="mb-4"></div>
+            
+            <!-- Location Selection -->
+            <div class="mb-3">
+                <label class="form-label">स्थान:</label>
+                <select id="mobileLocationSelect" class="form-select">
+                    <option value="Pokhara">पोखरा</option>
+                    <option value="Gorkha">गोर्खा</option>
+                    <option value="Lamjung">लमजुङ</option>
+                    <option value="Tanahun">तनहुँ</option>
+                    <option value="Syangja">स्याङजा</option>
+                    <option value="Kaski">कास्की</option>
+                    <option value="Parbat">पर्वत</option>
+                    <option value="Baglung">बाग्लुङ</option>
+                    <option value="Myagdi">म्याग्दी</option>
+                    <option value="Mustang">मुस्ताङ</option>
+                    <option value="Manang">मनाङ</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary w-100" onclick="getWeatherMobile()">
+                मौसम हेर्नुहोस्
+            </button>
+
+            <div id="weatherResultMobile" class="mt-3"></div>
+            <div id="weather-content" class="mt-3"></div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div id="alertsSection" class="section hidden">
+            <h5 class="mb-4">🔔 चेतावनीहरू</h5>
+            
+            <div class="alert-card">
+                <strong>⚠️ मौसम चेतावनी</strong>
+                <br>
+                <small>आजदेखि ३ दिन भारी वर्षाको सम्भावना</small>
+                <br>
+                <small class="text-muted">२ घन्टा अगाडि</small>
+            </div>
+
+            <div class="success-card">
+                <strong>✅ रोप्ने समय</strong>
+                <br>
+                <small>धान रोप्नको लागि उत्तम समय आएको छ</small>
+                <br>
+                <small class="text-muted">५ घन्टा अगाडि</small>
+            </div>
+
+            <div class="danger-card">
+                <strong>🐛 कीरा चेतावनी</strong>
+                <br>
+                <small>आपत्कालीन तापक्रमले कीराको संख्या बढ्न सक्छ</small>
+                <br>
+                <small class="text-muted">१ दिन अगाडि</small>
+            </div>
+
+            <button class="btn btn-outline-primary w-100 mt-3" onclick="enableNotifications()">
+                📱 नोटिफिकेशन सक्रिय गर्नुहोस्
+            </button>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profileSection" class="section hidden">
+            <h5 class="mb-4">👤 प्रोफाइल</h5>
+            
+            <div class="status-bar">
+                <strong>स्थिति:</strong> दर्ता भएको <span class="text-success">✓</span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">नाम:</label>
+                <input type="text" id="profileName" class="form-control" placeholder="आफ्नो नाम">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">फोन नम्बर:</label>
+                <input type="tel" id="profilePhone" class="form-control" placeholder="+977XXXXXXXXX">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">स्थान:</label>
+                <input type="text" id="profileLocation" class="form-control" placeholder="तपाईंको स्थान">
+            </div>
+
+            <button class="btn btn-success w-100" onclick="updateProfile()">
+                प्रोफाइल अपडेट गर्नुहोस्
+            </button>
+
+            <div class="mt-4">
+                <h6>सेटिङहरू</h6>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="notificationSwitch" checked>
+                    <label class="form-check-label" for="notificationSwitch">
+                        SMS चेतावनी
+                    </label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="locationSwitch" checked>
+                    <label class="form-check-label" for="locationSwitch">
+                        स्वचालित स्थान
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="row text-center">
+            <div class="col">
+                <a href="#" class="nav-item active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i>
+                    <div>घर</div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="nav-item" onclick="showSection('camera')">
+                    <i class="fas fa-camera"></i>
+                    <div id="navPhoto">AI Detect</div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="nav-item" onclick="showSection('myfarm')">
+                    <i class="fas fa-seedling"></i>
+                    <div id="navFarm">My Farm</div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="nav-item" onclick="showSection('weather')">
+                    <i class="fas fa-cloud"></i>
+                    <div id="navWeather">Weather</div>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="nav-item" onclick="showBottomMenu()">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <div id="navMore">More</div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Extended Bottom Menu (appears when "More" is clicked) -->
+    <div id="extendedBottomMenu" class="extended-menu hidden">
+        <div class="row text-center">
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="showSection('calendar')">
+                    <i class="fas fa-calendar"></i>
+                    <div>Calendar</div>
+                </a>
+            </div>
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="showSection('communication')">
+                    <i class="fas fa-comments"></i>
+                    <div>Messages</div>
+                </a>
+            </div>
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-line"></i>
+                    <div>Analytics</div>
+                </a>
+            </div>
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="showSection('multilingual')">
+                    <i class="fas fa-language"></i>
+                    <div>Languages</div>
+                </a>
+            </div>
+        </div>
+        <div class="row text-center mt-2">
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="showSection('admin')">
+                    <i class="fas fa-cog"></i>
+                    <div>Admin</div>
+                </a>
+            </div>
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="showSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <div>Profile</div>
+                </a>
+            </div>
+            <div class="col-3">
+                <a href="#" class="nav-item" onclick="hideBottomMenu()">
+                    <i class="fas fa-times"></i>
+                    <div>Close</div>
+                </a>
+            </div>
+            <div class="col-3"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/essential_functions.js"></script>
+    <script src="static/js/mobile.js"></script>
+</body>
+</html>

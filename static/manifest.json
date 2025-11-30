@@ -1,0 +1,79 @@
+{
+    "name": "AgriSathi - Your Farming Companion",
+    "short_name": "AgriSathi",
+    "description": "AI-powered farming companion combining modern technology with indigenous wisdom for Nepal",
+    "start_url": "/static/mobile.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#28a745",
+    "orientation": "portrait",
+    "categories": ["agriculture", "education", "productivity"],
+    "lang": "ne",
+    "icons": [
+        {
+            "src": "/static/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable any"
+        },
+        {
+            "src": "/static/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable any"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "/static/images/screenshot-mobile.png",
+            "sizes": "390x844",
+            "type": "image/png",
+            "form_factor": "narrow"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "रोग पहिचान",
+            "short_name": "Diagnose",
+            "description": "फसलको रोग पहिचान गर्नुहोस्",
+            "url": "/static/mobile.html#camera",
+            "icons": [
+                {
+                    "src": "/static/images/icon-192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "मौसम",
+            "short_name": "Weather",
+            "description": "मौसम जानकारी हेर्नुहोस्",
+            "url": "/static/mobile.html#weather",
+            "icons": [
+                {
+                    "src": "/static/images/icon-192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        },
+        {
+            "name": "पञ्चाङ्ग",
+            "short_name": "Calendar",
+            "description": "स्वदेशी पञ्चाङ्ग हेर्नुहोस्",
+            "url": "/static/mobile.html#calendar",
+            "icons": [
+                {
+                    "src": "/static/images/icon-192.png",
+                    "sizes": "192x192"
+                }
+            ]
+        }
+    ],
+    "protocol_handlers": [
+        {
+            "protocol": "sms",
+            "url": "/static/mobile.html?sms=%s"
+        }
+    ],
+    "prefer_related_applications": false
+}

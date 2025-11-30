@@ -1,0 +1,212 @@
+{
+  "timestamp": "2025-07-23T15:48:21.381745",
+  "summary": {
+    "total": 40,
+    "passed": 38,
+    "warnings": 2,
+    "failed": 0,
+    "success_rate": 95.0
+  },
+  "details": [
+    {
+      "feature": "\ud83c\udfe0 Main Web Interface",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udc9a System Health Check",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcca System Status",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udd27 Configuration",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udc68\u200d\ud83c\udf3e Farmer Registration Info",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udc68\u200d\ud83c\udf3e Farmer Registration",
+      "status": "WARN",
+      "code": 500
+    },
+    {
+      "feature": "\ud83d\udd2c AI Disease Detection Info",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udd2c AI Disease Detection Demo",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcf8 Image Analysis",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83e\udde0 ML Model Status",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf21\ufe0f Current Weather",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcc5 Weather Forecast",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udfd4\ufe0f Gandaki Climate",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf0d Climate Adaptation",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcc6 Today's Advice",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf3e Seasonal Calendar",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\uddd3\ufe0f Indigenous Calendar",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\u23f0 Farming Schedule",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf3e Crop Lifecycle",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcca Crop Dashboard",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcc8 Crop Analytics",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf31 Crop Recommendations",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcf1 WhatsApp Integration",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udce7 SMS Service",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udd14 Notifications",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\uddf3\ud83c\uddf5 Nepali Interface",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udfd4\ufe0f Gurung Language",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf04 Magar Language",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\uddec\ud83c\udde7 English Interface",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcc8 Analytics Dashboard",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcca Farm Statistics",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcb9 Market Data",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcc9 Trends Analysis",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udc51 Admin Dashboard",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udccb User Management",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\u2699\ufe0f System Settings",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcdd Logs & Monitoring",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcf1 Mobile Interface",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83c\udf3e My Farm Dashboard",
+      "status": "PASS",
+      "code": 200
+    },
+    {
+      "feature": "\ud83d\udcf2 Progressive Web App",
+      "status": "WARN",
+      "code": 404
+    }
+  ]
+}

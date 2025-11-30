@@ -1,0 +1,90 @@
+{
+  "timestamp": "2025-07-17T10:53:45.108564",
+  "total_tests": 10,
+  "passed": 8,
+  "failed": 2,
+  "success_rate": 80.0,
+  "test_details": [
+    {
+      "test": "Health Check",
+      "success": true,
+      "message": "System is healthy",
+      "timestamp": "2025-07-17T10:53:20.472448",
+      "data": {
+        "services": {
+          "ai_detection": "operational",
+          "calendar": "operational",
+          "database": "operational",
+          "registration": "operational",
+          "weather": "operational"
+        },
+        "status": "healthy",
+        "timestamp": "2025-07-17T10:53:20.469598",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "test": "Main Interface",
+      "success": true,
+      "message": "Main page accessible",
+      "timestamp": "2025-07-17T10:53:22.526059",
+      "data": null
+    },
+    {
+      "test": "Admin Interface",
+      "success": true,
+      "message": "Admin page accessible",
+      "timestamp": "2025-07-17T10:53:24.584373",
+      "data": null
+    },
+    {
+      "test": "Legacy Diagnosis",
+      "success": true,
+      "message": "Disease: healthy",
+      "timestamp": "2025-07-17T10:53:26.883197",
+      "data": null
+    },
+    {
+      "test": "Weather API",
+      "success": true,
+      "message": "Weather: Unknown",
+      "timestamp": "2025-07-17T10:53:28.946083",
+      "data": null
+    },
+    {
+      "test": "Calendar API",
+      "success": true,
+      "message": "Calendar data retrieved",
+      "timestamp": "2025-07-17T10:53:30.997989",
+      "data": null
+    },
+    {
+      "test": "Farmer Registration",
+      "success": true,
+      "message": "Registration working (duplicate phone detected)",
+      "timestamp": "2025-07-17T10:53:33.055391",
+      "data": null
+    },
+    {
+      "test": "Enhanced Registration",
+      "success": false,
+      "message": "Status: 404",
+      "timestamp": "2025-07-17T10:53:35.104992",
+      "data": null
+    },
+    {
+      "test": "Admin Dashboard",
+      "success": false,
+      "message": "Endpoint not found",
+      "timestamp": "2025-07-17T10:53:37.179165",
+      "data": null
+    },
+    {
+      "test": "Database Integration",
+      "success": true,
+      "message": "Database fields detected in response",
+      "timestamp": "2025-07-17T10:53:45.092579",
+      "data": null
+    }
+  ]
+}

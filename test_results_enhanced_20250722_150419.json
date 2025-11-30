@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-07-22T15:04:17.032560",
+  "tests_passed": 0,
+  "tests_failed": 5,
+  "detailed_results": {
+    "ml_detection": "FAIL - Import Error",
+    "climate_adaptation": "FAIL - Import Error",
+    "whatsapp_service": "FAIL - Import Error",
+    "crop_lifecycle": "FAIL - Import Error",
+    "api_integration": "FAIL - Import Error"
+  }
+}

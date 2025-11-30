@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 AgriSathi Admin Panel - प्रशासकीय प्यानल</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #2e8b57 0%, #228b22 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(46,139,87,0.9) 0%, rgba(34,139,34,0.9) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #2e8b57;
+        }
+        
+        .upload-area {
+            border: 3px dashed #2e8b57;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            background: rgba(46,139,87,0.1);
+            border-color: #228b22;
+        }
+        
+        .upload-area.dragover {
+            background: rgba(46,139,87,0.2);
+            border-color: #1a5f1a;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2e8b57 0%, #228b22 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1a5f1a 0%, #1a5f1a 100%);
+        }
+        
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .disease-info {
+            background: linear-gradient(135deg, #ffe4e1 0%, #ffcccb 100%);
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .healthy-info {
+            background: linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%);
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2e8b57;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .weather-card {
+            background: linear-gradient(135deg, #87ceeb 0%, #4682b4 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .calendar-card {
+            background: linear-gradient(135deg, #dda0dd 0%, #9370db 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                margin: 10px 0;
+                padding: 20px;
+            }
+            
+            .upload-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelector" class="form-select" onchange="changeLanguage()">
+            <option value="english">English</option>
+            <option value="nepali">नेपाली</option>
+            <option value="gurung">गुरुङ</option>
+            <option value="magar">मगर</option>
+        </select>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" style="font-size: 1.5rem; font-weight: bold;">
+                🌾 AgriSathi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">घर</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#diagnose">रोग पहिचान</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calendar">पञ्चाङ्ग</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#weather">मौसम</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#register">दर्ता</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="display-4 mb-4">🌾 AgriSathi मा स्वागत छ</h1>
+            <p class="lead mb-4">तपाईंको खेती साथी - आधुनिक प्रविधि र पारम्परिक ज्ञानको मेल</p>
+            <a href="#diagnose" class="btn btn-primary btn-lg">अहिले सुरु गर्नुहोस्</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>रोग पहिचान</h4>
+                        <p>बालीको फोटो खिचेर रोग पहिचान गर्नुहोस् र उपचार जान्नुहोस्</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>स्थानीय पञ्चाङ्ग</h4>
+                        <p>आफ्नो संस्कृति अनुसार रोप्ने र काट्ने समयको जानकारी</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h4>मौसम सूचना</h4>
+                        <p>मौसम अनुसार खेती सल्लाह र चेतावनी</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-sms"></i>
+                        </div>
+                        <h4>SMS चेतावनी</h4>
+                        <p>फोनमा सिधै मौसम र खेती सल्लाह प्राप्त गर्नुहोस्</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disease Diagnosis Section -->
+    <section id="diagnose" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">🔬 बालीको रोग पहिचान</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-success"></i>
+                        <h4>बालीको फोटो अपलोड गर्नुहोस्</h4>
+                        <p>फोटो यहाँ ड्र्याग गर्नुहोस् वा क्लिक गरेर छान्नुहोस्</p>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <h5>रोग पहिचान गर्दै...</h5>
+                        <p>कृपया पर्खनुहोस्</p>
+                    </div>
+                    
+                    <div id="imagePreview" class="text-center mt-3 hidden">
+                        <img id="previewImg" src="" alt="Preview" style="max-width: 300px; border-radius: 10px;">
+                        <br>
+                        <button class="btn btn-primary mt-3" onclick="diagnoseCrop()">रोग पहिचान गर्नुहोस्</button>
+                    </div>
+                    
+                    <div id="diagnosisResult" class="hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section id="calendar" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">📅 स्थानीय कृषि पञ्चाङ्ग</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group mb-3">
+                        <label>आफ्नो संस्कृति छान्नुहोस्:</label>
+                        <select id="cultureSelect" class="form-select">
+                            <option value="gurung">गुरुङ</option>
+                            <option value="magar">मगर</option>
+                            <option value="tharu">थारु</option>
+                        </select>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label>बाली छान्नुहोस्:</label>
+                        <select id="cropSelect" class="form-select">
+                            <option value="rice">धान</option>
+                            <option value="wheat">गहुँ</option>
+                            <option value="maize">मकै</option>
+                            <option value="millet">कोदो</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="getCalendarAdvice()">सल्लाह प्राप्त गर्नुहोस्</button>
+                </div>
+                <div class="col-lg-6">
+                    <div id="calendarResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Section -->
+    <section id="weather" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">🌤️ मौसम सूचना</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group mb-3">
+                        <label>स्थान छान्नुहोस्:</label>
+                        <select id="locationSelect" class="form-select">
+                            <option value="Kathmandu">काठमाडौं</option>
+                            <option value="Pokhara">पोखरा</option>
+                            <option value="Chitwan">चितवन</option>
+                            <option value="Dhangadhi">धनगढी</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="getWeatherAlerts()">मौसम जानकारी लिनुहोस्</button>
+                </div>
+                <div class="col-lg-6">
+                    <div id="weatherResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">📝 किसान दर्ता</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <form id="farmerForm">
+                        <div class="form-group mb-3">
+                            <label>नाम:</label>
+                            <input type="text" id="farmerName" class="form-control" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>फोन नम्बर:</label>
+                            <input type="tel" id="farmerPhone" class="form-control" placeholder="+977XXXXXXXXX" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>स्थान:</label>
+                            <input type="text" id="farmerLocation" class="form-control" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>संस्कृति:</label>
+                            <select id="farmerCulture" class="form-select">
+                                <option value="gurung">गुरुङ</option>
+                                <option value="magar">मगर</option>
+                                <option value="tharu">थारु</option>
+                                <option value="other">अन्य</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>भाषा प्राथमिकता:</label>
+                            <select id="farmerLanguage" class="form-select">
+                                <option value="english">English</option>
+                                <option value="nepali">नेपाली</option>
+                                <option value="gurung">गुरुङ</option>
+                                <option value="magar">मगर</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>बाली (एक भन्दा बढी छान्न सकिन्छ):</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="rice" id="crop_rice">
+                                        <label class="form-check-label" for="crop_rice">धान</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="wheat" id="crop_wheat">
+                                        <label class="form-check-label" for="crop_wheat">गहुँ</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="maize" id="crop_maize">
+                                        <label class="form-check-label" for="crop_maize">मकै</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="millet" id="crop_millet">
+                                        <label class="form-check-label" for="crop_millet">कोदो</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="barley" id="crop_barley">
+                                        <label class="form-check-label" for="crop_barley">जौ</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="potato" id="crop_potato">
+                                        <label class="form-check-label" for="crop_potato">आलु</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">दर्ता गर्नुहोस्</button>
+                    </form>
+                    <div id="registrationResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 AgriSathi - तपाईंको खेती साथी | Made with ❤️ for Nepal's farmers</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

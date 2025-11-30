@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calendar Test</title>
+    <script>
+        // Test the calendar API directly
+        function testCalendarAPI() {
+            console.log('Testing calendar API...');
+            fetch('http://127.0.0.1:5000/api/calendar/current')
+                .then(response => {
+                    console.log('Response status:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Calendar data:', data);
+                    document.getElementById('result').innerHTML = 
+                        `<h3>✅ Calendar API Working!</h3>
+                         <p><strong>Month:</strong> ${data.month}</p>
+                         <p><strong>English:</strong> ${data.english_name}</p>
+                         <p><strong>AI Crops:</strong> ${Object.keys(data.activities).filter(k => 
+                            ['धान', 'मकै', 'आलु', 'गोलभेंडा', 'गहुँ'].includes(k) && 
+                            typeof data.activities[k] === 'object'
+                         ).length}</p>`;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('result').innerHTML = 
+                        `<h3>❌ Calendar API Error</h3><p>${error}</p>`;
+                });
+        }
+        
+        // Test when page loads
+        window.onload = testCalendarAPI;
+    </script>
+</head>
+<body>
+    <h1>AgriSathi Calendar API Test</h1>
+    <button onclick="testCalendarAPI()">Test Calendar API</button>
+    <div id="result"></div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "fungicides": {
+    "copper_based": 150,
+    "systemic": 250
+  },
+  "insecticides": {
+    "organic": 200,
+    "chemical": 180
+  },
+  "labor": {
+    "spraying_per_hour": 300,
+    "manual_removal_per_hour": 250
+  },
+  "equipment": {
+    "sprayer_rental_per_day": 500
+  }
+}

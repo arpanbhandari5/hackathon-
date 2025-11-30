@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSathi Button Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .hidden { display: none; }
+        .active { display: block; }
+    </style>
+</head>
+<body>
+    <h1>AgriSathi Button Test</h1>
+    
+    <button onclick="showSection('camera')">Disease Detection</button>
+    <button onclick="showSection('calendar')">AI-Enhanced Farming Calendar</button>
+    <button onclick="showSection('weather')">Weather Alerts</button>
+    <button onclick="showWeather()">Weather Mini</button>
+    <button onclick="toggleLanguage()">Toggle Language</button>
+    
+    <div id="cameraSection" class="section hidden">
+        <h2>Disease Detection Section</h2>
+        <p>This is the camera section for disease detection.</p>
+    </div>
+    
+    <div id="calendarSection" class="section hidden">
+        <h2>AI-Enhanced Farming Calendar</h2>
+        <p>This is the calendar section.</p>
+        <div id="calendarResult"></div>
+    </div>
+    
+    <div id="weatherSection" class="section hidden">
+        <h2>Weather Alerts Section</h2>
+        <p>This is the weather section.</p>
+        <div id="current-weather-display"></div>
+        <div id="gandaki-weather-display"></div>
+        <div id="weather-alerts-display"></div>
+    </div>
+    
+    <script>
+        // Define the API base URL
+        const API_BASE_URL = 'http://127.0.0.1:5000/api';
+        let currentLanguage = 'english';
+        let currentSection = 'home';
+        
+        // Basic showSection function
+        function showSection(section) {
+            console.log('Showing section:', section);
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(section + 'Section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('active');
+                console.log('Section shown:', section);
+            } else {
+                console.error('Section not found:', section + 'Section');
+            }
+            
+            // Load content for specific sections
+            if (section === 'calendar') {
+                loadCalendarTest();
+            } else if (section === 'weather') {
+                loadWeatherTest();
+            }
+        }
+        
+        function showWeather() {
+            console.log('showWeather called');
+            showSection('weather');
+        }
+        
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'english' ? 'nepali' : 'english';
+            console.log('Language toggled to:', currentLanguage);
+            alert('Language changed to: ' + currentLanguage);
+        }
+        
+        function loadCalendarTest() {
+            console.log('Loading calendar test...');
+            const calendarResult = document.getElementById('calendarResult');
+            if (calendarResult) {
+                calendarResult.innerHTML = '<p>Calendar test loaded successfully!</p>';
+            }
+        }
+        
+        function loadWeatherTest() {
+            console.log('Loading weather test...');
+            const weatherDisplay = document.getElementById('current-weather-display');
+            if (weatherDisplay) {
+                weatherDisplay.innerHTML = '<p>Weather test loaded successfully!</p>';
+            }
+        }
+        
+        console.log('Test script loaded');
+    </script>
+</body>
+</html>

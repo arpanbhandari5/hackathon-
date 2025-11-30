@@ -1,0 +1,29 @@
+{
+  "name": "agrisathi",
+  "version": "1.0.0",
+  "description": "AgriSathi - Your Farming Companion: AI-powered agriculture advisory system with indigenous wisdom",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "python -m flask run --debug",
+    "dashboard": "streamlit run dashboard/main.py",
+    "test": "pytest tests/",
+    "format": "black ."
+  },
+  "keywords": [
+    "agriculture",
+    "AI",
+    "farming",
+    "nepal",
+    "indigenous",
+    "SMS",
+    "weather",
+    "crop-disease"
+  ],
+  "author": "AgriSathi Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agrisathi/farming-companion"
+  }
+}

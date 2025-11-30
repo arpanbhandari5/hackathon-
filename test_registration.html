@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌾 AgriSathi - Farmer Registration Test</h1>
+    <p>This is a test page to check farmer registration functionality.</p>
+    
+    <form id="testForm">
+        <div class="form-group">
+            <label for="name">Name (नाम):</label>
+            <input type="text" id="name" name="name" required placeholder="Enter farmer name">
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone (फोन):</label>
+            <input type="tel" id="phone" name="phone" required placeholder="9841234567">
+        </div>
+        <div class="name"></div>
+        <div class="form-group">
+            <label for="location">Location (स्थान):</label>
+            <input type="text" id="location" name="location" required placeholder="Pokhara">
+        </div>
+        
+        <div class="form-group">
+            <label for="culture">Culture (संस्कृति):</label>
+            <select id="culture" name="culture">
+                <option value="gurung">गुरुङ (Gurung)</option>
+                <option value="magar">मगर (Magar)</option>
+                <option value="tharu">थारु (Tharu)</option>
+                <option value="other">अन्य (Other)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="language">Language (भाषा):</label>
+            <select id="language" name="language">
+                <option value="nepali">नेपाली (Nepali)</option>
+                <option value="gurung">गुरुङ (Gurung)</option>
+                <option value="english">English</option>
+            </select>
+        </div>
+        
+        <button type="submit">Register Farmer (किसान दर्ता गर्नुहोस्)</button>
+    </form>
+    
+    <div id="result" class="result">
+        <!-- Results will appear here -->
+    </div>
+    
+    <div id="debug" style="margin-top: 20px; padding: 10px; background-color: #e9ecef; border-radius: 4px; font-family: monospace; font-size: 12px;">
+        <h3>Debug Information:</h3>
+        <div id="debugInfo">Ready to test...</div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+        
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                location: document.getElementById('location').value,
+                culture: document.getElementById('culture').value,
+                language: document.getElementById('language').value,
+                crops: ['rice', 'wheat'] // Default crops for testing
+            };
+            
+            const debugInfo = document.getElementById('debugInfo');
+            const resultDiv = document.getElementById('result');
+            
+            debugInfo.innerHTML = `
+                <strong>Sending request to:</strong> ${API_BASE_URL}/farmers/register<br>
+                <strong>Method:</strong> POST<br>
+                <strong>Data:</strong><br>
+                <pre>${JSON.stringify(formData, null, 2)}</pre>
+            `;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/farmers/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                debugInfo.innerHTML += `<br><strong>Response Status:</strong> ${response.status}<br>`;
+                debugInfo.innerHTML += `<strong>Response Headers:</strong> ${JSON.stringify(Object.fromEntries(response.headers), null, 2)}<br>`;
+                
+                const result = await response.json();
+                
+                debugInfo.innerHTML += `<strong>Response Body:</strong><br><pre>${JSON.stringify(result, null, 2)}</pre>`;
+                
+                if (response.ok && result.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <h3>✅ Registration Successful!</h3>
+                        <p><strong>Farmer ID:</strong> ${result.farmer_id}</p>
+                        <p><strong>Message:</strong> ${result.message}</p>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <h3>❌ Registration Failed!</h3>
+                        <p><strong>Error:</strong> ${result.error || 'Unknown error'}</p>
+                        <p><strong>Status:</strong> ${response.status}</p>
+                    `;
+                }
+                
+                resultDiv.style.display = 'block';
+                
+            } catch (error) {
+                debugInfo.innerHTML += `<br><strong>JavaScript Error:</strong> ${error.message}`;
+                
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <h3>❌ Connection Error!</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p>Make sure the server is running on http://localhost:5000</p>
+                `;
+                resultDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+# AgriSathi Enhanced Dependencies
+
+# Core Flask Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-SQLAlchemy==3.0.5
+Flask-Migrate==4.0.5
+Flask-JWT-Extended==4.5.3
+python-dotenv==1.0.0
+
+# Database
+SQLAlchemy==2.0.21
+Alembic==1.12.0
+
+# AI/ML Dependencies
+
+pillow==10.0.0
+numpy==1.24.3
+scikit-learn==1.3.0
+opencv-python==4.8.1.78
+torch==2.0.1
+torchvision==0.15.2
+
+# AI API Integration
+openai==0.28.1
+google-generativeai==0.1.0
+
+# Web and HTTP
+requests==2.31.0
+beautifulsoup4==4.12.2
+urllib3==2.0.5
+
+# Authentication and Security
+bcrypt==4.0.1
+PyJWT==2.8.0
+cryptography==41.0.4
+werkzeug==2.3.7
+
+# Date and Time
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Additional Flask Extensions
+Flask-Mail==0.9.1
+Flask-Limiter==3.5.0
+Flask-Caching==2.1.0
+
+# Background Tasks
+celery==5.3.2
+redis==5.0.1
+
+# Testing
+pytest==7.4.2
+pytest-flask==1.2.0
+
+# Production Server
+gunicorn==21.2.0
+
+# External APIs
+pyowm==3.3.0
+twilio==8.9.1
+
+# Database Drivers
+psycopg2-binary==2.9.7
+pymysql==1.1.0
+
+# Development
+flask-shell-ipython==1.4.0
+
+# SMS/Voice Services
+
+# Database
+firebase-admin==6.2.0
+sqlalchemy==2.0.21
+
+# Dashboard
+streamlit==1.26.0
+plotly==5.17.0
+pandas==2.1.1
+
+# NLP/Chatbot
+rasa==3.6.13
+dialogflow==2.0.0
+
+# Weather API
+openweathermap-api==0.1.0
+
+# Audio Processing
+pydub==0.25.1
+gTTS==2.3.2
+
+# Development
+pytest==7.4.2
+black==23.7.0
+flake8==6.0.0
+
+twilio==8.9.1
+requests==2.31.0
